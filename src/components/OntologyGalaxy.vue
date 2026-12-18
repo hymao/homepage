@@ -16,6 +16,10 @@
       @wheel="wheel"
     />
     <div
+      v-if="wheelHint"
+      class="wheelhint"
+    >Hold Ctrl (⌘ on a Mac) and scroll to zoom</div>
+    <div
       v-if="hover"
       class="gtip"
       :style="{ left: `${hover.sx}px`, top: `${hover.sy}px` }"
@@ -23,7 +27,7 @@
       <b>{{ hover.name }}</b>
       <span>{{ hover.ont }} · {{ hover.id }}</span>
     </div>
-    <p class="ghint">Drag to turn · scroll to zoom · hover a star to light up its "is a" path · click to open it</p>
+    <p class="ghint">Drag to turn · Ctrl + scroll to zoom · hover a star to light up its "is a" path · click to open it</p>
   </div>
 </template>
 
@@ -41,6 +45,8 @@ const router = useRouter()
 const stage = ref(null)
 const canvas = ref(null)
 const hover = ref(null)
+const wheelHint = ref(false)
+let wheelTimer = 0
 const nodes = shallowRef([])
 let edges = []
 const fit = { c: [0, 0, 0], r: 1 }
@@ -207,7 +213,8 @@ function draw(now) {
   ctx.textAlign = 'start'
 }
 
-function loop(now = performance.now()) {
+function loop() {
+  const now = performance.now()
   if (spinning) view.yaw += 0.0018
   draw(now)
   raf = requestAnimationFrame(loop)
@@ -243,7 +250,10 @@ function move(e) {
 function up(e) { if (canvas.value?.hasPointerCapture(e.pointerId)) canvas.value.releasePointerCapture(e.pointerId); setTimeout(() => (drag = null)) }
 function leave() { hover.value = null; lit = null; if (!drag && !reduced) spinning = true }
 function click() { if (!drag?.moved && hover.value) router.push(termPath(hover.value.id)) }
-function wheel(e) { e.preventDefault(); spinning = false; view.zoom = Math.max(0.6, Math.min(8, view.zoom * Math.exp(-e.deltaY * 0.0015))) }
+function wheel(e) {
+  // plain scrolling scrolls the page; Ctrl/⌘ + scroll (and trackpad pinch, which sends ctrlKey) zooms
+  if (!e.ctrlKey && !e.metaKey) { wheelHint.value = true; clearTimeout(wheelTimer); wheelTimer = setTimeout(() => (wheelHint.value = false), 1400); return }
+  e.preventDefault(); spinning = false; view.zoom = Math.max(0.6, Math.min(8, view.zoom * Math.exp(-e.deltaY * 0.0015))) }
 
 let ro
 onMounted(() => {
@@ -257,6 +267,7 @@ onBeforeUnmount(() => { ro?.disconnect(); cancelAnimationFrame(raf) })
 </script>
 
 <style scoped>
+.wheelhint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgb(0 0 0 / 0.72); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 0.9rem; pointer-events: none; z-index: 4; }
 .galaxy { position: relative; height: clamp(380px, 56vw, 620px); border-radius: 12px; overflow: hidden; background: #05070d; }
 .galaxy canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 .gtip { position: absolute; transform: translate(12px, -110%); pointer-events: none; background: rgba(12, 16, 28, 0.92); color: #fff; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; padding: 6px 10px; white-space: nowrap; }

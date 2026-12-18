@@ -16,13 +16,17 @@
       @wheel="wheel"
     />
     <div
+      v-if="wheelHint"
+      class="wheelhint"
+    >Hold Ctrl (⌘ on a Mac) and scroll to zoom</div>
+    <div
       v-if="hover"
       class="ntip"
     >
       <b>{{ hover.name }}</b>
       <span>{{ hover.text }}</span>
     </div>
-    <p class="hint3d">Drag to turn · scroll to zoom · hover to read · click to open</p>
+    <p class="hint3d">Drag to turn · Ctrl + scroll to zoom · hover to read · click to open</p>
   </div>
 </template>
 
@@ -45,6 +49,8 @@ const router = useRouter()
 const stage = ref(null)
 const canvas = ref(null)
 const hover = ref(null)
+const wheelHint = ref(false)
+let wheelTimer = 0
 
 // a direction in space for each kind of relation
 const DIR = {
@@ -187,9 +193,10 @@ function draw() {
   ctx.textAlign = 'start'
 }
 
-function loop(now = performance.now()) {
+function loop() {
+  const now = performance.now()
   if (spinning) view.yaw += 0.003
-  if (grow < 1) grow = reduced ? 1 : Math.min(1, (now - growStart) / 900)
+  if (grow < 1) grow = reduced ? 1 : Math.max(0, Math.min(1, (now - growStart) / 900))
   draw()
   raf = requestAnimationFrame(loop)
 }
@@ -222,7 +229,10 @@ function move(e) {
 function up(e) { if (canvas.value?.hasPointerCapture(e.pointerId)) canvas.value.releasePointerCapture(e.pointerId); setTimeout(() => (drag = null)) }
 function leave() { hover.value = null; if (!drag && !reduced) spinning = true }
 function click() { if (!drag?.moved && hover.value && hover.value.id !== props.id) router.push(termPath(hover.value.id)) }
-function wheel(e) { e.preventDefault(); spinning = false; view.zoom = Math.max(0.6, Math.min(5, view.zoom * Math.exp(-e.deltaY * 0.0015))) }
+function wheel(e) {
+  // plain scrolling scrolls the page; Ctrl/⌘ + scroll (and trackpad pinch, which sends ctrlKey) zooms
+  if (!e.ctrlKey && !e.metaKey) { wheelHint.value = true; clearTimeout(wheelTimer); wheelTimer = setTimeout(() => (wheelHint.value = false), 1400); return }
+  e.preventDefault(); spinning = false; view.zoom = Math.max(0.6, Math.min(5, view.zoom * Math.exp(-e.deltaY * 0.0015))) }
 
 watch(() => [props.id, props.depth, props.shown.join()], () => { hover.value = null; build() })
 let ro
@@ -237,6 +247,7 @@ onBeforeUnmount(() => { ro?.disconnect(); cancelAnimationFrame(raf) })
 </script>
 
 <style scoped>
+.wheelhint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgb(0 0 0 / 0.72); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 0.9rem; pointer-events: none; z-index: 4; }
 .net3d { position: relative; height: clamp(420px, 60vw, 640px); }
 .net3d canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 .ntip { position: absolute; left: 12px; top: 8px; max-width: 70%; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 6px 10px; box-shadow: 0 4px 14px rgb(0 0 0 / 0.1); pointer-events: none; }

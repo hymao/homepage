@@ -13,8 +13,8 @@
         <p>
           Every point is an HAO term on a schematic wasp, in a shared body frame (anterior–posterior, dorsal–ventral,
           left–right). {{ nf(anchors) }} terms are placed by hand; {{ nf(points.length - anchors) }} more are placed
-          next to the parts they belong to, are attached to or touch (approximate). Drag to turn, scroll or pinch to
-          zoom, shift-drag to move, click a point to read it.
+          next to the parts they belong to, are attached to or touch (approximate). Drag to turn, Ctrl + scroll or pinch
+          to zoom, shift-drag to move, click a point to read it.
         </p>
       </div>
       <label class="patlas-find">
@@ -59,6 +59,10 @@
         <span>{{ hover.region }}{{ hover.anchor ? '' : ' · approximate' }}</span>
       </div>
 
+      <div
+      v-if="wheelHint"
+      class="wheelhint"
+      >Hold Ctrl (⌘ on a Mac) and scroll to zoom</div>
       <template v-if="!compact">
         <div
           class="patlas-views"
@@ -426,6 +430,8 @@ const stage = ref(null)
 const canvas = ref(null)
 const query = ref('')
 const hover = ref(null)
+const wheelHint = ref(false)
+let wheelTimer = 0
 const selected = ref(null)
 const activeView = ref('')
 const shown = reactive(Object.fromEntries(REGIONS.map((r) => [r.key, true])))
@@ -623,19 +629,21 @@ function centreOn(id, v, zoom) {
   animateTo({ yaw: v.yaw, pitch: v.pitch, zoom, panX: size.w / 2 - s.sx, panY: size.h / 2 - s.sy }, 1300)
 }
 
-function loop(now = performance.now()) {
+function loop() {
+  // one clock for everything (the animation-frame timestamp can differ from performance.now in some browsers)
+  const now = performance.now()
   if (spinning) view.yaw += props.compact ? 0.006 : 0.004
   if (tween) {
-    const t = Math.min(1, (now - tween.t0) / tween.ms), e = ease(t)
+    const t = Math.max(0, Math.min(1, (now - tween.t0) / tween.ms)), e = ease(t)
     for (const k of Object.keys(tween.to)) view[k] = tween.from[k] + (tween.to[k] - tween.from[k]) * e
     if (t >= 1) tween = null
   }
   if (morph) {
-    const t = Math.min(1, (now - morph.t0) / morph.ms), e = ease(t)
+    const t = Math.max(0, Math.min(1, (now - morph.t0) / morph.ms)), e = ease(t)
     for (const k of Object.keys(morph.to)) if (typeof morph.to[k] === 'number') shape[k] = morph.from[k] + (morph.to[k] - morph.from[k]) * e
-    if (t >= 1) morph = null
+    if (t >= 1) { for (const k of Object.keys(morph.to)) if (typeof morph.to[k] === 'number') shape[k] = morph.to[k]; morph = null }
   }
-  if (assemble < 1 && assembleStart) assemble = Math.min(1, (now - assembleStart) / 2200)
+  if (assemble < 1 && assembleStart) assemble = Math.max(0, Math.min(1, (now - assembleStart) / 2200))
   draw()
   raf = spinning || drag.value || tween || morph || (assemble < 1 && assembleStart) ? requestAnimationFrame(loop) : 0
 }
@@ -652,7 +660,9 @@ function resize() {
 
 function setTaxon(key) {
   taxon.value = key
-  morph = { from: { ...shape }, to: TAXA[key], t0: performance.now(), ms: reduced ? 1 : 1100 }
+  assemble = 1
+  const nums = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => typeof v === 'number'))
+  morph = { from: nums(shape), to: nums(TAXA[key]), t0: performance.now(), ms: reduced ? 1 : 1100 }
   kick()
 }
 
@@ -775,6 +785,8 @@ function zoomAt(mx, my, factor) {
 const zoomBy = (factor) => zoomAt(size.w / 2, size.h / 2, factor)
 function wheel(e) {
   if (props.compact) return // let the page scroll
+  // plain scrolling scrolls the page; Ctrl/⌘ + scroll (and trackpad pinch, which sends ctrlKey) zooms
+  if (!e.ctrlKey && !e.metaKey) { wheelHint.value = true; clearTimeout(wheelTimer); wheelTimer = setTimeout(() => (wheelHint.value = false), 1400); return }
   e.preventDefault()
   const rect = canvas.value.getBoundingClientRect()
   zoomAt(e.clientX - rect.left, e.clientY - rect.top, Math.exp(-e.deltaY * 0.0015))
@@ -794,6 +806,8 @@ function reset() {
   selected.value = null
   query.value = ''
   explode.value = 0
+  assemble = 1
+  if (taxon.value !== 'ichneumonid') setTaxon('ichneumonid')
   goTo(viewOf('oblique'))
   activeView.value = ''
   setTimeout(() => { spinning = !reduced; kick() }, 950)
@@ -836,6 +850,7 @@ onBeforeUnmount(() => { ro?.disconnect(); io?.disconnect(); cancelAnimationFrame
 </script>
 
 <style scoped>
+.wheelhint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgb(0 0 0 / 0.72); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 0.9rem; pointer-events: none; z-index: 4; }
 .patlas { max-width: 1100px; margin: 40px auto 0; padding: 0 0 8px; }
 .patlas-head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 12px; }
 .patlas-head h2 { font: 700 1.5rem/1.2 var(--font-display); margin: 0 0 4px; }

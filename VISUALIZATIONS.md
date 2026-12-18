@@ -18,7 +18,7 @@ Every animation is skipped when the visitor's computer asks for reduced motion.
 
 ## 1. The point atlas: HAO terms on a 3D wasp
 
-Every point is an HAO term placed on a schematic hymenopteran. Drag to turn it, scroll or pinch to zoom,
+Every point is an HAO term placed on a schematic hymenopteran. Drag to turn it, Ctrl + scroll (⌘ on a Mac) or pinch to zoom,
 shift-drag to move, click a point to read it.
 
 ### The body frame (the coordinates)
@@ -54,10 +54,11 @@ misplaced terms pulls them all into place), then `npm run data`. The script prin
 
 ### What it does
 
+- Reset view also goes back to the ichneumonid shape and undoes "pull apart".
 - Opening animation: the points start scattered and gather into the wasp when the atlas scrolls into view.
 - View buttons: Lateral, Dorsal, Ventral, Anterior, Posterior, 3/4 (smooth, the short way round).
 - Orientation compass (bottom left): anterior/posterior, dorsal/ventral, left/right, turning with the body.
-- Zoom (wheel, pinch, + / −), labels appear when zoomed in; "Find a part" search highlights and labels matches.
+- Zoom (Ctrl + wheel, pinch, + / −; plain scrolling scrolls the page), labels appear when zoomed in; "Find a part" search highlights and labels matches.
 - Region buttons hide/show head, antenna, mesosoma, wings, legs, metasoma.
 - **Linked with the circle** (`src/lib/atlasLink.js`): hovering a segment of the circle lights up its parts in 3D;
   clicking a point zooms the circle to that term and opens an info card (name, definition, link).
