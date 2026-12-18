@@ -5,9 +5,9 @@
   "description": "A friendly interface to the Hymenoptera Anatomy Ontology (HAO): terms, synonyms with their literature, images and connections.",
   "type": "module",
   "scripts": {
-    "data": "node scripts/build-data.mjs",
-    "dev": "node scripts/build-data.mjs && vite",
-    "build": "node scripts/build-data.mjs && vite build",
+    "data": "node scripts/build-data.mjs && node scripts/build-atlas.mjs",
+    "dev": "npm run data && vite",
+    "build": "npm run data && vite build",
     "preview": "vite preview",
     "references": "node scripts/hymao-to-taxonworks.mjs",
     "references:update": "node scripts/hymao-to-taxonworks.mjs --write"

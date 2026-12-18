@@ -113,12 +113,13 @@
 
 <script setup>
 // Zoomable sunburst of the body: rings are levels of "part of", segment size is the number of parts inside
-import { computed, onBeforeUnmount, shallowRef, triggerRef } from 'vue'
+import { computed, onBeforeUnmount, shallowRef, triggerRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { hierarchy, partition } from 'd3-hierarchy'
 import { arc as d3arc } from 'd3-shape'
 import { term, termPath } from '../lib/hao.js'
 import { anatomyTree } from '../lib/anatomyTree.js'
+import { mapFocus, mapHighlight } from '../lib/atlasLink.js'
 
 const router = useRouter()
 const R = 300 // svg half-size
@@ -223,6 +224,19 @@ function zoom(p) {
   raf = requestAnimationFrame(step)
 }
 onBeforeUnmount(() => cancelAnimationFrame(raf))
+
+// link with the 3D point atlas below: the hovered (or opened) segment lights up its parts there,
+// and a point picked there opens its place here
+watch(shown, (d) => {
+  mapHighlight.value = d && d !== root ? new Set(d.descendants().map((n) => n.data.id)) : null
+}, { immediate: true })
+watch(mapFocus, (id) => {
+  if (!id) return
+  const node = root.descendants().find((n) => n.data.id === id)
+  if (node) zoom(node.children ? node : node.parent || node)
+  mapFocus.value = null
+})
+onBeforeUnmount(() => { mapHighlight.value = null })
 
 const open = (d) => d.data.id && router.push(termPath(d.data.id))
 const trail = computed(() => focus.value.ancestors().reverse())

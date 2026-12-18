@@ -349,3 +349,4 @@ blockquote.cite { margin: 10px 0; border-left: 3px solid var(--accent); }
 .col:hover .col-bar i { filter: brightness(1.12); }
 .col-label { font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
 @media (max-width: 860px) { .stat-grid { grid-template-columns: 1fr; } .hbar { grid-template-columns: 90px 1fr 52px; } }
+.atlas-card:empty { display: none; }

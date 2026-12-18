@@ -10,6 +10,7 @@ import GroupView from './views/GroupView.vue'
 import CompareView from './views/CompareView.vue'
 import AboutView from './views/AboutView.vue'
 import StatsView from './views/StatsView.vue'
+import ConnectionsView from './views/ConnectionsView.vue'
 import './style.css'
 
 const router = createRouter({
@@ -24,6 +25,7 @@ const router = createRouter({
     { path: '/compare', component: CompareView },
     { path: '/about', component: AboutView },
     { path: '/statistics', component: StatsView },
+    { path: '/connections', component: ConnectionsView },
     { path: '/ref/:id', component: RefView, props: true },
     { path: '/:pathMatch(.*)*', redirect: '/' }
   ],

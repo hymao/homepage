@@ -10,6 +10,7 @@
         aria-label="Main"
       >
         <RouterLink to="/">Explore</RouterLink>
+        <RouterLink to="/connections">Connections</RouterLink>
         <RouterLink to="/references">References</RouterLink>
         <RouterLink to="/releases">Releases</RouterLink>
         <RouterLink to="/about">About</RouterLink>
@@ -57,6 +58,7 @@
             <li><RouterLink to="/compare">Compare groups</RouterLink></li>
             <li><RouterLink to="/releases">Releases</RouterLink></li>
             <li><RouterLink to="/statistics">Statistics</RouterLink></li>
+            <li><RouterLink to="/connections">Connections between ontologies</RouterLink></li>
             <li><RouterLink to="/about">About HAO</RouterLink></li>
           </ul>
         </div>

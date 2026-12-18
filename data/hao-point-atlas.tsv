@@ -1,0 +1,127 @@
+hao_id	label	x	y	z	region	placed_by	note
+HAO:0000397	head	0.070	0.020	0.000	head	DDP	region centre
+HAO:0000316	face	0.008	0.030	0.000	head	DDP
+AISM:0004020	frons	0.018	0.062	0.000	head	DDP
+AISM:0004019	clypeus	0.004	-0.015	0.000	head	DDP
+HAO:0000456	labrum	0.006	-0.036	0.000	head	DDP
+HAO:0000506	mandible	0.012	-0.042	0.022	head	DDP	paired
+HAO:0000515	maxillary palp	0.022	-0.072	0.016	head	DDP	paired
+HAO:0000450	labial palp	0.032	-0.078	0.008	head	DDP	paired
+HAO:0000217	compound eye	0.075	0.030	0.060	head	DDP	paired
+HAO:0000526	median ocellus	0.058	0.088	0.000	head	DDP
+HAO:0000481	lateral ocellus	0.076	0.086	0.018	head	DDP	paired
+AISM:0004025	vertex	0.092	0.090	0.000	head	DDP
+HAO:0000371	gena	0.095	-0.012	0.058	head	DDP	paired
+HAO:0000995	hymenopteran temple	0.112	0.040	0.052	head	DDP	paired
+AISM:0004239	occiput	0.136	0.040	0.000	head	DDP
+HAO:0000908	scape	0.004	0.062	0.022	antenna	DDP	paired
+HAO:0000706	pedicel	-0.012	0.086	0.027	antenna	DDP	paired
+HAO:0000343	flagellum	-0.070	0.150	0.055	antenna	DDP	paired; midpoint
+HAO:0000576	mesosoma	0.280	0.010	0.000	mesosoma	DDP	region centre
+HAO:0000832	pronotal collar	0.163	0.068	0.000	mesosoma	DDP
+HAO:0000853	pronotum	0.175	0.045	0.050	mesosoma	DDP	paired
+HAO:0000582	anterior thoracic spiracle	0.192	0.040	0.062	mesosoma	DDP	paired
+AISM:0000058	prepectus	0.196	-0.010	0.066	mesosoma	DDP	paired
+HAO:0000993	fore wing tegula	0.215	0.076	0.056	mesosoma	DDP	paired
+HAO:0000575	mesoscutum	0.232	0.092	0.000	mesosoma	DDP
+HAO:0000155	axilla	0.282	0.086	0.034	mesosoma	DDP	paired
+HAO:0000574	mesoscutellum	0.302	0.092	0.000	mesosoma	DDP
+AISM:0000169	metanotum	0.337	0.080	0.000	mesosoma	DDP
+HAO:0001354	mesopleuron	0.250	0.005	0.072	mesosoma	DDP	paired
+HAO:0000541	mesepisternum	0.236	-0.036	0.064	mesosoma	DDP	paired
+AISM:0000121	mesosternum	0.252	-0.072	0.000	mesosoma	DDP
+AISM:0000119	metapleuron	0.332	0.000	0.066	mesosoma	DDP	paired
+HAO:0000329	first abdominal spiracle	0.370	0.050	0.056	mesosoma	DDP	paired; on the propodeum in Apocrita
+HAO:0001994	propodeum	0.385	0.058	0.000	mesosoma	DDP
+HAO:0000351	fore wing	0.470	0.112	0.300	wings	DDP	paired; centre of the blade
+HAO:0000957	stigma	0.470	0.116	0.430	wings	DDP	paired
+HAO:0000400	hind wing	0.500	0.104	0.190	wings	DDP	paired; centre of the blade
+HAO:0001122	procoxa	0.180	-0.072	0.030	legs	DDP	paired
+HAO:0001124	profemur	0.150	-0.125	0.080	legs	DDP	paired
+HAO:0000350	fore tibia	0.105	-0.195	0.120	legs	DDP	paired
+AISM:0000064	mesocoxa	0.262	-0.078	0.036	legs	DDP	paired
+HAO:0001131	mesofemur	0.272	-0.135	0.110	legs	DDP	paired
+HAO:0001351	mesotibia	0.282	-0.215	0.195	legs	DDP	paired
+HAO:0000587	metacoxa	0.352	-0.072	0.042	legs	DDP	paired
+HAO:0001140	metafemur	0.420	-0.125	0.125	legs	DDP	paired
+HAO:0000631	metatibia	0.520	-0.200	0.180	legs	DDP	paired
+HAO:0001121	metatibial spur	0.580	-0.250	0.190	legs	DDP	paired
+HAO:0001141	metatarsus	0.630	-0.272	0.200	legs	DDP	paired
+HAO:0000989	tarsal claw	0.690	-0.292	0.210	legs	DDP	paired; shown on the hind leg
+HAO:0000626	metasoma	0.720	0.000	0.000	metasoma	DDP	region centre
+HAO:0002005	metasomal tergite	0.700	0.098	0.000	metasoma	DDP
+HAO:0000410	hypopygium	0.880	-0.068	0.000	metasoma	DDP
+AISM:0004165	cercus	0.935	0.050	0.020	metasoma	DDP	paired
+HAO:0000679	ovipositor	1.000	-0.030	0.000	metasoma	DDP
+HAO:0000234	cranium	0.070	0.025	0.000	head	DDP	
+AISM:0000019	head capsule	0.080	0.030	0.000	head	DDP	
+HAO:0001044	upper face	0.012	0.046	0.000	head	DDP	
+HAO:0000212	hymenopteran clypeus	0.005	-0.010	0.000	head	DDP	
+HAO:0001523	frons (Hymenoptera)	0.020	0.066	0.000	head	DDP	
+HAO:0000639	mouthparts	0.020	-0.058	0.000	head	DDP	
+AISM:0000087	labium	0.036	-0.070	0.000	head	DDP	
+HAO:0000804	prementum	0.034	-0.066	0.000	head	DDP	
+AISM:0000057	prementum	0.036	-0.064	0.000	head	DDP	
+AISM:0000044	insect maxilla	0.026	-0.058	0.014	head	DDP	paired
+AISM:0000111	stipes	0.032	-0.056	0.015	head	DDP	paired
+HAO:0000187	cardo	0.046	-0.052	0.017	head	DDP	paired
+HAO:0002126	galeo-lacinial complex	0.015	-0.066	0.012	head	DDP	paired
+HAO:0000376	apocritan glossa	0.020	-0.086	0.000	head	DDP	
+AISM:0000191	tentorium	0.060	0.000	0.020	head	DDP	paired; internal
+AISM:0000032	antenna	-0.030	0.110	0.040	antenna	DDP	paired
+HAO:0000101	antenna	-0.032	0.112	0.042	antenna	DDP	paired
+AISM:0000108	insect thorax	0.262	0.012	0.000	mesosoma	DDP	
+HAO:0000583	mesothorax	0.250	0.012	0.000	mesosoma	DDP	
+HAO:0000630	metathorax	0.330	0.012	0.000	mesosoma	DDP	
+HAO:0000556	hymenopteran mesonotum	0.262	0.090	0.000	mesosoma	DDP	
+AISM:0000052	mesonotum	0.264	0.088	0.000	mesosoma	DDP	
+HAO:0000572	mesoscutellar-axillar complex	0.296	0.090	0.014	mesosoma	DDP	paired
+HAO:0000603	hymenopteran metanotum	0.338	0.080	0.000	mesosoma	DDP	
+HAO:0000566	hymenopteran mesopleuron	0.250	0.006	0.072	mesosoma	DDP	paired
+HAO:0000557	mesopectus	0.246	-0.030	0.058	mesosoma	DDP	paired
+HAO:0000621	nonapocritan metapleuron	0.330	0.002	0.066	mesosoma	DDP	paired
+HAO:0000605	apocritan metapectus	0.340	-0.030	0.050	mesosoma	DDP	paired
+HAO:0000604	metapectal-propodeal complex	0.360	0.022	0.050	mesosoma	DDP	paired
+HAO:0000862	propleuron	0.165	-0.020	0.040	mesosoma	DDP	paired
+HAO:0000825	profurca	0.180	-0.040	0.000	mesosoma	DDP	internal
+HAO:0000547	hymenopteran mesofurca	0.255	-0.042	0.000	mesosoma	DDP	internal
+HAO:0000349	fore leg	0.140	-0.150	0.090	legs	DDP	paired
+HAO:0000636	mid leg	0.270	-0.160	0.140	legs	DDP	paired
+HAO:0000399	hind leg	0.450	-0.150	0.140	legs	DDP	paired
+HAO:0000635	mid coxa	0.262	-0.080	0.036	legs	DDP	paired
+HAO:0001130	mesotrochanter	0.266	-0.102	0.070	legs	DDP	paired
+AISM:0000109	insect abdomen	0.680	0.000	0.000	metasoma	DDP	
+AISM:0004055	preabdomen	0.620	0.000	0.000	metasoma	DDP	
+AISM:0004056	postabdomen	0.900	-0.010	0.000	metasoma	DDP	
+HAO:0000369	gaster	0.720	0.000	0.000	metasoma	DDP	
+HAO:0000017	abdominal segment 1	0.385	0.040	0.000	mesosoma	DDP	abdominal segment 1 = propodeum in Apocrita
+HAO:0000020	abdominal segment 2	0.470	0.000	0.000	metasoma	DDP	petiole
+HAO:0000022	abdominal segment 3	0.560	0.000	0.000	metasoma	DDP	
+HAO:0000023	abdominal segment 4	0.640	0.000	0.000	metasoma	DDP	
+HAO:0000025	abdominal segment 5	0.720	0.000	0.000	metasoma	DDP	
+HAO:0000026	abdominal segment 6	0.790	0.000	0.000	metasoma	DDP	
+HAO:0000031	abdominal segment 7	0.850	0.000	0.000	metasoma	DDP	
+HAO:0000033	abdominal segment 8	0.900	-0.005	0.000	metasoma	DDP	
+HAO:0000034	abdominal segment 9	0.935	-0.010	0.000	metasoma	DDP	
+HAO:0000018	abdominal segment 10	0.960	0.000	0.000	metasoma	DDP	
+HAO:0000075	female T9	0.930	0.020	0.020	metasoma	DDP	paired
+HAO:0000324	female genitalia	0.940	-0.040	0.000	metasoma	DDP	
+HAO:0000338	first valvifer	0.905	-0.050	0.012	metasoma	DDP	paired
+HAO:0000927	second valvifer	0.910	-0.040	0.015	metasoma	DDP	paired
+HAO:0000928	second valvula	0.980	-0.035	0.000	metasoma	DDP	
+HAO:0000312	external male genitalia	0.960	-0.030	0.000	metasoma	DDP	
+HAO:0000238	cupula	0.940	-0.030	0.000	metasoma	DDP	
+HAO:0000386	gonostipes	0.950	-0.030	0.015	metasoma	DDP	paired
+HAO:0002033	gonostyle/volsella complex	0.970	-0.030	0.012	metasoma	DDP	paired
+HAO:0000707	penisvalva	0.975	-0.030	0.005	metasoma	DDP	paired
+AISM:0004190	protarsus	0.085	-0.235	0.135	legs	DDP	paired
+AISM:0004189	mesotarsus	0.290	-0.255	0.230	legs	DDP	paired
+AISM:0004188	metatarsus	0.630	-0.272	0.200	legs	DDP	paired
+AISM:0000067	protibia	0.105	-0.195	0.120	legs	DDP	paired
+AISM:0000068	mesotibia	0.282	-0.215	0.195	legs	DDP	paired
+AISM:0000069	metatibia	0.520	-0.200	0.180	legs	DDP	paired
+AISM:0000070	profemur	0.150	-0.125	0.080	legs	DDP	paired
+AISM:0000071	mesofemur	0.272	-0.135	0.110	legs	DDP	paired
+AISM:0000072	metafemur	0.420	-0.125	0.125	legs	DDP	paired
+AISM:0000066	procoxa	0.180	-0.072	0.030	legs	DDP	paired
+AISM:0000065	metacoxa	0.352	-0.072	0.042	legs	DDP	paired

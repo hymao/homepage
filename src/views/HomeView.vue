@@ -14,12 +14,15 @@
   </section>
 
   <OntologyMap />
+
+  <PointAtlas />
 </template>
 
 <script setup>
 import { computed, onMounted } from 'vue'
 import { hao } from '../lib/hao.js'
 import OntologyMap from '../components/OntologyMap.vue'
+import PointAtlas from '../components/PointAtlas.vue'
 import SearchBox from '../components/SearchBox.vue'
 
 const nf = (n) => n.toLocaleString('en-US')

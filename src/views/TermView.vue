@@ -108,6 +108,14 @@
       </div>
 
       <aside class="side">
+        <div class="card no-print atlas-card">
+          <PointAtlas
+            :key="termId"
+            compact
+            :focus="termId"
+          />
+        </div>
+
         <div :class="['card', { 'no-print': !figures.length }]">
           <h3>Image</h3>
           <SpecimenFigure
@@ -211,6 +219,7 @@ import RefList from '../components/RefList.vue'
 import TermChips from '../components/TermChips.vue'
 import TermNetwork from '../components/TermNetwork.vue'
 import SpecimenFigure from '../components/SpecimenFigure.vue'
+import PointAtlas from '../components/PointAtlas.vue'
 
 const props = defineProps({ id: { type: String, required: true } })
 const termId = computed(() => fromSlug(props.id))
