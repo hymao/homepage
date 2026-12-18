@@ -116,7 +116,10 @@
           />
         </div>
 
-        <div :class="['card', { 'no-print': !figures.length }]">
+        <div
+          v-if="figures.length"
+          class="card"
+        >
           <h3>Image</h3>
           <SpecimenFigure
             v-for="f in figures"
@@ -124,12 +127,6 @@
             :figure="f.figure"
             :part="f.part"
           />
-          <div
-            v-if="!figures.length"
-            class="noimg"
-          >
-            No image linked yet.<br />Labelled photos and drawings of this part will appear here.
-          </div>
         </div>
 
         <div
