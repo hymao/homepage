@@ -87,4 +87,4 @@ npm run build    # the finished site is in dist/
 
 Online, the site is built and published automatically on GitHub Pages by `.github/workflows/deploy.yml`:
 on every push to `main`, every Monday (to pick up a new hao2 release), and on demand from the Actions tab.
-The live site is at <https://davidedalpos.github.io/hao-explorer/>.
+The live site is at <https://hymao.github.io/homepage/>.

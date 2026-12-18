@@ -91,7 +91,7 @@
       <h2 class="sec">Contribute</h2>
       <p>
         Corrections, new terms, new synonyms and references are welcome. Open an issue in the
-        <a href="https://github.com/DavideDalPos/hao2/issues/new/choose">HAO2 issue tracker</a>, giving the term, a
+        <a href="https://github.com/hymao/hao/issues/new/choose">HAO2 issue tracker</a>, giving the term, a
         definition, a reference and the parent term you suggest.
       </p>
     </section>

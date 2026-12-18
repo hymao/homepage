@@ -23,7 +23,7 @@ git checkout main
 git pull
 git checkout -b references-update
 
-cd C:\Users\davel\Desktop\Archive\GitHub\HAO\hao-explorer
+cd C:\Users\davel\Desktop\Archive\GitHub\HAO\homepage
 npm run references            # shows what would change, changes nothing
 npm run references:update     # changes hao-edit.owl
 ```
@@ -46,8 +46,7 @@ git push -u origin references-update
 ```
 
 Then on GitHub: open the pull request for `references-update` and merge it. Check the pull request page says
-**base repository: DavideDalPos/hao2**, base: main (GitHub suggests insect-morphology/hao2 by default, because
-hao2 is a fork of it).
+**base repository: hymao/hao**, base: main.
 
 ## 4b. Publish the release on GitHub
 
@@ -57,7 +56,7 @@ notes). Details and version numbers: [MAKING-A-RELEASE.md](MAKING-A-RELEASE.md).
 ## 5. Check the site
 
 ```
-cd C:\Users\davel\Desktop\Archive\GitHub\HAO\hao-explorer
+cd C:\Users\davel\Desktop\Archive\GitHub\HAO\homepage
 npm run dev
 ```
 

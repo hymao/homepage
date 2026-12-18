@@ -1,6 +1,6 @@
 # How the Hymenoptera Anatomy Ontology website was built
 
-This explains how the website in this folder (`hao-explorer`, GitHub: DavideDalPos/hao-explorer) works and how it
+This explains how the website in this folder (`homepage`, formerly `hao-explorer`; GitHub: hymao/homepage) works and how it
 came together: what it is made of, where each piece of information comes from, and why things were done the way
 they were. For day-to-day tasks, see the how-to guides instead:
 [MAKING-A-RELEASE.md](MAKING-A-RELEASE.md), [ADDING-REFERENCES.md](ADDING-REFERENCES.md),
@@ -141,7 +141,7 @@ npm run build        # the finished site in dist/
 
 Online: `.github/workflows/deploy.yml` builds and publishes the site on GitHub Pages on every push to main, every
 Monday (to pick up new releases and TaxonWorks changes), and on demand (Actions → Deploy to GitHub Pages → Run
-workflow). Address: https://davidedalpos.github.io/hao-explorer/
+workflow). Address: https://hymao.github.io/homepage/
 
 ## 9. How it was tested
 

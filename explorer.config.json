@@ -4,7 +4,7 @@
     "../hao2/hao.obo",
     "ontology/hao.obo"
   ],
-  "ontologyUrl": "https://raw.githubusercontent.com/DavideDalPos/hao2/main/hao.obo",
+  "ontologyUrl": "https://raw.githubusercontent.com/hymao/hao/main/hao.obo",
   "ontologyEdit": "../hao2/src/ontology/hao-edit.owl",
   "taxonworks": {
     "api": "https://sfg.taxonworks.org/api/v1",
@@ -13,7 +13,7 @@
   },
   "title": "Hymenoptera Anatomy Ontology",
   "releases": {
-    "repo": "DavideDalPos/hao2",
+    "repo": "hymao/hao",
     "baseline": {
       "ref": "13f1ed3040850389494bb0d72c475ec714fa51c3",
       "name": "HAO 2.0.0",

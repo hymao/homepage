@@ -40,7 +40,7 @@ git push
 
 ## 3. Publish the release on GitHub (one minute)
 
-1. Go to https://github.com/DavideDalPos/hao2/releases/new
+1. Go to https://github.com/hymao/hao/releases/new
    (or: hao2 on GitHub → right column **Releases** → **Create a new release**).
 2. **Choose a tag** → type `v` + the release date, e.g. `v2026-11-01` → **Create new tag on publish**.
    Target: **main**.
@@ -65,13 +65,13 @@ So far: **HAO 2.0.0** (2026-02-12, the first HAO2 release) and **HAO 2.1.0** (20
 
 ## 4. The website
 
-- On your computer: `npm run dev` in `GitHub\HAO\hao-explorer`. The **Releases** page lists the new release with
+- On your computer: `npm run dev` in `GitHub\HAO\homepage`. The **Releases** page lists the new release with
   what changed since the previous one (new terms, obsolete terms, renamed terms, changed definitions, synonyms,
   references moved to TaxonWorks), each linked to its page. The footer shows the current version.
-- Online: the site rebuilds every Monday, or right away from hao-explorer on GitHub → **Actions** →
+- Online: the site rebuilds every Monday, or right away from hymao/homepage on GitHub → **Actions** →
   **Deploy to GitHub Pages** → **Run workflow**.
 
 ## 5. OLS
 
 The Ontology Lookup Service reads new releases on its own, from the address HAO is registered with at the OBO
-Foundry. Check that it points to DavideDalPos/hao2 (or wherever the official HAO2 releases are).
+Foundry. Check that it points to hymao/hao (or wherever the official HAO2 releases are).

@@ -62,7 +62,7 @@ Follow [MAKING-A-RELEASE.md](MAKING-A-RELEASE.md). In short:
    ```
 1. Edit and save in Protégé (above).
 2. Make the release, push, merge, publish the GitHub release (MAKING-A-RELEASE.md).
-3. `npm run dev` in hao-explorer: the term page shows the new synonym with its reference, and the Releases page
+3. `npm run dev` in homepage: the term page shows the new synonym with its reference, and the Releases page
    lists it under "synonyms added".
 
 ## Linking a reference to a group (Ichneumonidae, Apidae…)

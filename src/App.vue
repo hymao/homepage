@@ -66,14 +66,14 @@
             <li><a href="http://purl.obolibrary.org/obo/hao.owl">Download hao.owl</a></li>
             <li><a href="http://purl.obolibrary.org/obo/hao.obo">Download hao.obo</a></li>
             <li><a href="https://www.ebi.ac.uk/ols4/ontologies/hao">Ontology Lookup Service ↗</a></li>
-            <li><a href="https://github.com/DavideDalPos/hao2">Source on GitHub ↗</a></li>
+            <li><a href="https://github.com/hymao/hao">Source on GitHub ↗</a></li>
           </ul>
         </div>
         <div>
           <h4>Contribute</h4>
           <ul>
-            <li><a href="https://github.com/DavideDalPos/hao2/issues/new/choose">Request a term or report a problem ↗</a></li>
-            <li><a href="https://github.com/DavideDalPos/hao2/blob/main/CONTRIBUTING.md">How to contribute ↗</a></li>
+            <li><a href="https://github.com/hymao/hao/issues/new/choose">Request a term or report a problem ↗</a></li>
+            <li><a href="https://github.com/hymao/hao/blob/main/CONTRIBUTING.md">How to contribute ↗</a></li>
             <li><a href="https://sfg.taxonworks.org">References in TaxonWorks ↗</a></li>
           </ul>
         </div>
